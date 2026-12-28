@@ -1,1 +1,17 @@
-build.yml
+{
+  "name": "Build APK",
+  "on": {"push": {}, "workflow_dispatch": {}},
+  "jobs": {
+    "build": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {"uses": "actions/checkout@v4"},
+        {"uses": "actions/setup-java@v4", "with": {"java-version": "17", "distribution": "temurin"}},
+        {"uses": "gradle/actions/setup-gradle@v4", "with": {"gradle-version": "8.7"}},
+        {"run": "unzip -oq BoardEchoAndroid-fixed*.zip"},
+        {"run": "gradle assembleDebug --no-daemon", "working-directory": "BoardEchoAndroid"},
+        {"uses": "actions/upload-artifact@v4", "with": {"name": "BoardEcho-apk", "path": "BoardEchoAndroid/app/build/outputs/apk/debug/*.apk"}}
+      ]
+    }
+  }
+}
